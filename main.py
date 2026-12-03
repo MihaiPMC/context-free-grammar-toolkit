@@ -1,4 +1,5 @@
 import random
+from pathlib import Path
 
 
 def read_grammar(file_path):
@@ -135,7 +136,10 @@ def recognizer(target, V, E, R, S):
 
 
 if __name__ == '__main__':
-    V, E, R, S = read_grammar('input.txt')
+    input_path = Path("input.txt")
+    if not input_path.is_file():
+        input_path = Path(__file__).resolve().parent / "examples" / "grammar.txt"
+    V, E, R, S = read_grammar(input_path)
     print_grammar(V, E, R, S)
 
     generated = stringGenerate(V, E, R, S)
