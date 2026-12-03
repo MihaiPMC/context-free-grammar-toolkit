@@ -6,16 +6,30 @@ This program allows you to work with context-free grammars. It can:
 - Check if a string can be derived from the grammar
 - Show the derivation steps for a given string
 
+## Example derivation
+
+With the [bundled grammar](examples/grammar.txt), the CLI derives and recognizes `ab`:
+
+```text
+The string "ab" can be derived from the grammar.
+Derivation steps:
+S
+aS   (S->aS)
+aSb   (S->Sb)
+ab   (S->ε)
+The string "ab" is recognized by the grammar.
+```
+
 ## How to Run
 
 1. Make sure you have Python 3 installed
 2. Clone the repository:
    ```
-   git clone https://github.com/MihaiPMC/ContextFreeGrammar
+   git clone https://github.com/MihaiPMC/context-free-grammar-toolkit
    ```
 3. Navigate to the project directory:
    ```
-   cd ContextFreeGrammar
+   cd context-free-grammar-toolkit
    ```
 4. Place your grammar in `input.txt` in the working directory, or run with the bundled [example](examples/grammar.txt)
 5. Run the program:
@@ -57,40 +71,6 @@ b
 S -> aS | Sb | aSb | ε
 1
 S
-```
-
-## Example Output
-
-```text
-V = ['S']
-E = ['a', 'b']
-R =
-S -> aS | Sb | aSb | ε
-S = S
-
-Generated strings:
-aaabbbbb
-aa
-b
-ε
-aaaabbbbb
-ε
-ab
-ε
-ab
-aabb
-
-Enter a target string to derive: aab
-The string "aab" can be derived from the grammar.
-Derivation steps:
-S
-aS   (S->aS)
-aaS   (S->aS)
-aaSb   (S->Sb)
-aab   (S->ε)
-
-Enter a target string to recognize: aba
-The string "aba" is not recognized by the grammar.
 ```
 
 ## Code Overview
