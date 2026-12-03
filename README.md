@@ -17,12 +17,14 @@ This program allows you to work with context-free grammars. It can:
    ```
    cd ContextFreeGrammar
    ```
-4. Create an input file (default: `input.txt`) with your grammar definition or use the provided example
+4. Place your grammar in `input.txt` in the working directory, or run with the bundled [example](examples/grammar.txt)
 5. Run the program:
    ```
    python main.py
    ```
 6. Follow the prompts to interact with the program
+
+The recognizer uses a finite search with depth 15. A string requiring a longer derivation may go unrecognized.
 
 ## Input File Format
 
